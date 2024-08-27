@@ -22,7 +22,7 @@ Scripting languages are generally designed (in the context of games) for fast pr
 - Target: prototyping, fast iterations, and beginner developers.
 - LSP integration for editors like VSCode, Vim, or RustRover.
 - Automatic memory management (Most likely reference counting).
-- Must be able to create a project using only BVScript 
+- Must be able to create a project using only BVScript.
 
 ## Suggestions
 - Given working with an ECS engine is like working with a database, a SQL-like language for queries could be considered.
@@ -122,15 +122,15 @@ Small iteration on previous example, defining queries with SQL-like syntax.
     struct Player
 
 fn setup(app)
-    app.system(Setup, SpawnPlayer)
-    app.system(Update, ApplyVelocity)
+    app.system(Setup, spawn_player)
+    app.system(Update, apply_velocity)
 
-system SpawnPlayer
+system spawn_player()
     commands.spawn(Player, Position, Velocity {10, -0.5})
 
-system ApplyVelocity 
-    query = Position, Velocity with Player
-    for query(position, velocity)   
+system apply_velocity()
+    query = $:Position, Velocity with Player
+    for query(position, velocity)
         position.x += velocity.dx
         position.y += velocity.dy
 ```
